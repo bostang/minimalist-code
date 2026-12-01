@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "minimalist-code-2bf77"
-  }
+    "default": "minimalist-code-2bf77",
+    "minimalist-code": "minimalist-code"
+  },
+  "targets": {},
+  "etags": {}
 }
