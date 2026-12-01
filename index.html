@@ -97,6 +97,10 @@
       align-items: center;
     }
     .statusbar-item:hover { background: var(--statusbar-hover); }
+    .statusbar-item[aria-pressed="true"] {
+      background: var(--statusbar-hover);
+      box-shadow: inset 0 -2px 0 var(--statusbar-fg);
+    }
     .statusbar-item:focus { outline: none; }
     .statusbar-item:focus-visible {
       outline: 1px solid var(--statusbar-fg);
@@ -131,6 +135,16 @@
   <footer id="statusbar">
     <span id="status-message" role="status" aria-live="polite"></span>
     <select id="lang-select" class="statusbar-item" title="Select Language Mode" aria-label="Language mode"></select>
+    <button id="word-wrap-toggle" class="statusbar-item" type="button" title="Enable word wrap (Alt+Z)" aria-label="Enable word wrap" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M2.5 4h11M2.5 8h8a2 2 0 0 1 0 4H8M9.5 10.5L8 12l1.5 1.5M2.5 12h3" />
+      </svg>
+    </button>
+    <button id="save-file" class="statusbar-item" type="button" title="Save notes as file (Ctrl+S)" aria-label="Save notes as file">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M8 2v7.5M5 6.5l3 3 3-3M2.5 11.5v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1.5" />
+      </svg>
+    </button>
     <button id="theme-toggle" class="statusbar-item" type="button" title="Toggle color theme" aria-label="Toggle color theme">
       <svg class="icon icon-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <circle cx="8" cy="8" r="3" />

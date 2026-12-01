@@ -8,6 +8,8 @@ A lightweight, self-hosted VS Code editing canvas powered by **Monaco Editor**. 
 - **9 Supported Languages (Lazy-Loaded):**
   - `Plain Text`, `Markdown`, `Log` (custom tokenizer), `SQL`, `JSON` (zero-worker tokenizer), `Java`, `Python`, `JavaScript`, and `HTML`.
 - **Quick Language Switcher:** VS Code-style status bar selector in the bottom-right corner (synced with the Command Palette).
+- **Save Notes as File (`Ctrl+S`):** Small download button in the status bar (and **File: Save Notes as File** in the Command Palette) that saves the current document with an extension matching the active language (`notes.txt`, `notes.md`, `notes.py`, etc.).
+- **Word Wrap Toggle (`Alt+Z`):** Toggle word wrapping from the status bar button, `Alt+Z`, or **View: Toggle Word Wrap** in the Command Palette. Your preference is remembered across reloads.
 - **Light / Dark Theme:** Toggle with the sun/moon button in the status bar or **Preferences: Toggle Between Light/Dark Themes** in the Command Palette. Follows your OS setting until you choose; your choice is remembered.
 - **Built-In Document Formatters (`Shift+Alt+F`):** Zero-dependency formatters for `JSON`, `SQL`, `HTML`, `Java`, `JavaScript`, `Python`, and `Markdown`. They only change whitespace and layout: string and template-literal contents, number precision, key order, `<pre>`/`<textarea>` text and fenced code blocks are never altered. Invalid JSON is reported in the status bar with its line and column.
 - **Browser Shortcut Protection:** Intercepts `Ctrl+Shift+P` so it opens the Command Palette instead of the browser's Print dialog.
@@ -26,14 +28,19 @@ minimalist-code/
 ├── package.json
 ├── public/                  # Icons and web app manifest (copied as-is)
 ├── test/
-│   └── formatters.test.js   # Formatter unit tests (node --test)
+│   ├── formatters.test.js   # Formatter unit tests (node --test)
+│   ├── save-file.test.js    # Save-as-file unit tests (node --test)
+│   └── word-wrap.test.js    # Word wrap toggle unit tests (node --test)
 └── src/
     ├── config.js            # User settings (tabSize, insertSpaces, defaultLanguage)
     ├── monaco-setup.js      # Core Monaco imports, editor worker, editor factory
+    ├── editor.worker.js     # Local Monaco editor worker entrypoint for Vite
     ├── languages.js         # Built-in grammars and custom JSON/Log tokenizers
     ├── formatters.js        # Document formatting providers (Shift+Alt+F)
     ├── shortcuts.js         # Keyboard overrides (Ctrl+Shift+P, Shift+Alt+F)
     ├── status-bar.js        # Language dropdown and status messages
+    ├── save-file.js         # Save notes as file button and Ctrl/Cmd+S action
+    ├── word-wrap.js         # Word wrap toggle button and Alt+Z action
     ├── theme.js             # Light/dark theme toggle
     ├── persistence.js       # Auto-save and cross-tab sync
     └── storage.js           # localStorage wrapper that never throws
@@ -121,6 +128,8 @@ Formatters use the editor's current indentation, so changing it at runtime from 
 
 | Shortcut | Action |
 | :--- | :--- |
+| `Ctrl+S` / `Cmd+S` | Save Notes as File |
+| `Alt+Z` | Toggle Word Wrap |
 | `Ctrl+Shift+P` or `F1` | Open Command Palette |
 | `Shift+Alt+F` | Format Document (on Linux, `Ctrl+Shift+I` also works) |
 | `Ctrl+F` / `Ctrl+H` | Find / Replace |

@@ -1,5 +1,5 @@
 import * as monaco from 'monaco-core';
-import EditorWorker from 'monaco-vs/editor/editor.worker.js?worker';
+import EditorWorker from './editor.worker.js?worker';
 import { EDITOR_CONFIG } from './config.js';
 
 // Core editor UI & keyboard shortcuts
@@ -45,13 +45,14 @@ self.MonacoEnvironment = {
 
 /**
  * @param {HTMLElement} container
- * @param {{ value: string, language: string, theme: string }} initial
+ * @param {{ value: string, language: string, theme: string, wordWrap?: 'on' | 'off' }} initial
  */
-export function createEditor(container, { value, language, theme }) {
+export function createEditor(container, { value, language, theme, wordWrap = 'off' }) {
   return monaco.editor.create(container, {
     value,
     language,
     theme,
+    wordWrap,
     ariaLabel: 'Code editor',
     tabSize: EDITOR_CONFIG.tabSize,
     insertSpaces: EDITOR_CONFIG.insertSpaces,
